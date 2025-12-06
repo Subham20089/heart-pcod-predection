@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Health Platform</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", Arial, sans-serif;
+        background: linear-gradient(135deg, #e1f0ff, #ffe4ff);
+        color: #222;
+    }
+
+    /* Navbar */
+    .navbar {
+        width: 100%;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        z-index: 100;
+    }
+
+    .navbar a {
+        text-decoration: none;
+        font-weight: 600;
+        margin: 0 18px;
+        color: #333;
+        transition: 0.3s;
+    }
+
+    .navbar a:hover { color: #111; }
+
+    /* Hero Section */
+    .hero {
+        padding: 150px 20px 80px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        font-weight: 800;
+    }
+
+    .hero p {
+        font-size: 18px;
+        margin-top: 10px;
+        color: #444;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .start-btn {
+        margin-top: 30px;
+        padding: 15px 35px;
+        background: #111;
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 30px;
+        cursor: pointer;
+        border: none;
+        transition: 0.3s;
+    }
+    .start-btn:hover { background: #333; transform: scale(1.05); }
+
+    /* Features Section */
+    .section-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 800;
+        margin-top: 60px;
+        margin-bottom: 20px;
+    }
+
+    .features {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 35px;
+        padding: 20px;
+    }
+
+    .card {
+        width: 300px;
+        padding: 30px;
+        border-radius: 25px;
+        background: rgba(255,255,255,0.55);
+        border: 1px solid rgba(255,255,255,0.3);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+        background: rgba(255,255,255,0.75);
+    }
+
+    .icon {
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    /* Footer */
+    .footer {
+        margin-top: 70px;
+        padding: 25px;
+        text-align: center;
+        font-weight: 500;
+        background: rgba(255,255,255,0.4);
+        backdrop-filter: blur(10px);
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo"><strong>AI Health Platform</strong></div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#features">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero" id="home">
+    <h1>Advanced AI-Based Healthcare Solutions</h1>
+    <p>Experience smart early disease detection, multilingual support, real-time monitoring, and telehealth — all in one powerful platform.</p>
+
+    <!-- Start free trial now opens your chatbot page -->
+    <button class="start-btn" onclick="window.location.href='/chatbot/'">
+        Start Free Trial
+    </button>
+</div>
+
+
+<!-- FEATURES SECTION -->
+<h2 class="section-title" id="features">Our Smart Health Services</h2>
+
+<div class="features">
+    <div class="card">
+        <span class="icon">🤖</span>
+        <h3>Medical Chatbot</h3>
+        <p>Get instant health advice with multilingual AI medical assistant.</p>
+        <a href="/chatbot/">Open Service</a>
+    </div>
+
+    <div class="card">
+        <span class="icon">❤️</span>
+        <h3>Heart Disease Prediction</h3>
+        <p>AI-powered heart risk assessment using medical parameters.</p>
+        <a href="/heart">Start Test</a>
+    </div>
+
+    <div class="card">
+        <span class="icon">🌸</span>
+        <h3>PCOD Prediction</h3>
+        <p>Accurate PCOD analysis using machine learning models.</p>
+        <a href="/pcod">Check Now</a>
+    </div>
+</div>
+
+<!-- CONTACT -->
+<h2 class="section-title" id="contact">Contact Us</h2>
+<div style="text-align:center;">
+    <p>Email: support@aihealth.com</p>
+    <p>Phone: +91 9876543210</p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2025 AI Health Platform | All Rights Reserved
+</div>
+
+</body>
+</html>

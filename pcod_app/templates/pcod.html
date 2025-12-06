@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PCOD Prediction</title>
+
+<style>
+    body {
+        background: #eef1f5;
+        font-family: Arial;
+    }
+
+    .container-box {
+        background: white;
+        padding: 25px;
+        margin: 30px auto;
+        width: 95%;
+        border-radius: 15px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+    }
+
+    .grid-7 {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .custom-input {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    .btn {
+        background: #0d6efd;
+        border: none;
+        color: white;
+        padding: 10px 35px;
+        font-size: 16px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        background: #0b59d1;
+    }
+</style>
+</head>
+<body>
+
+<div class="container-box">
+
+    {% if prediction_text %}
+        <div style="background:#dff0d8;padding:12px;border-radius:8px;margin-bottom:20px;">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+
+    <form id="pcod-form" method="POST" action="/pcod/predict">
+
+        <!-- Row 1 -->
+        <div class="grid-7">
+            <div><label class="form-label">Weight (Kg)</label>
+                <input class="custom-input" name="Weight (Kg)"></div>
+
+            <div><label class="form-label">Height(Cm)</label>
+                <input class="custom-input" name="Height(Cm)"></div>
+
+            <div><label class="form-label">BMI</label>
+                <input class="custom-input" name="BMI"></div>
+
+            <div><label class="form-label">Pulse rate(bpm)</label>
+                <input class="custom-input" name="Pulse rate(bpm)"></div>
+
+            <div><label class="form-label">Hb(g/dl)</label>
+                <input class="custom-input" name="Hb(g/dl)"></div>
+
+            <div><label class="form-label">Cycle(R/I)</label>
+                <input class="custom-input" name="Cycle(R/I)"></div>
+
+            <div><label class="form-label">Cycle length(days)</label>
+                <input class="custom-input" name="Cycle length(days)"></div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="grid-7">
+            <div><label class="form-label">Marraige Status (Yrs)</label>
+                <input class="custom-input" name="Marraige Status (Yrs)"></div>
+
+            <div><label class="form-label">I beta-HCG(mIU/mL)</label>
+                <input class="custom-input" name="  I   beta-HCG(mIU/mL)"></div>
+
+            <div><label class="form-label">II beta-HCG(mIU/mL)</label>
+                <input class="custom-input" name="II    beta-HCG(mIU/mL)"></div>
+
+            <div><label class="form-label">FSH(mIU/mL)</label>
+                <input class="custom-input" name="FSH(mIU/mL)"></div>
+
+            <div><label class="form-label">LH(mIU/mL)</label>
+                <input class="custom-input" name="LH(mIU/mL)"></div>
+
+            <div><label class="form-label">FSH/LH</label>
+                <input class="custom-input" name="FSH/LH"></div>
+
+            <div><label class="form-label">Hip(inch)</label>
+                <input class="custom-input" name="Hip(inch)"></div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="grid-7">
+            <div><label class="form-label">Waist(inch)</label>
+                <input class="custom-input" name="Waist(inch)"></div>
+
+            <div><label class="form-label">Waist:Hip Ratio</label>
+                <input class="custom-input" name="Waist:Hip Ratio"></div>
+
+            <div><label class="form-label">TSH (mIU/L)</label>
+                <input class="custom-input" name="TSH (mIU/L)"></div>
+
+            <div><label class="form-label">AMH(ng/mL)</label>
+                <input class="custom-input" name="AMH(ng/mL)"></div>
+
+            <div><label class="form-label">PRL(ng/mL)</label>
+                <input class="custom-input" name="PRL(ng/mL)"></div>
+
+            <div><label class="form-label">Vit D3 (ng/mL)</label>
+                <input class="custom-input" name="Vit D3 (ng/mL)"></div>
+
+            <div><label class="form-label">PRG(ng/mL)</label>
+                <input class="custom-input" name="PRG(ng/mL)"></div>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="grid-7">
+            <div><label class="form-label">RBS(mg/dl)</label>
+                <input class="custom-input" name="RBS(mg/dl)"></div>
+
+            <div><label class="form-label">Weight gain(Y/N)</label>
+                <input class="custom-input" name="Weight gain(Y/N)"></div>
+
+            <div><label class="form-label">hair growth(Y/N)</label>
+                <input class="custom-input" name="hair growth(Y/N)"></div>
+
+            <div><label class="form-label">Skin darkening (Y/N)</label>
+                <input class="custom-input" name="Skin darkening (Y/N)"></div>
+
+            <div><label class="form-label">Fast food (Y/N)</label>
+                <input class="custom-input" name="Fast food (Y/N)"></div>
+
+            <div><label class="form-label">Follicle No. (L)</label>
+                <input class="custom-input" name="Follicle No. (L)"></div>
+
+            <div><label class="form-label">Follicle No. (R)</label>
+                <input class="custom-input" name="Follicle No. (R)"></div>
+        </div>
+
+        <!-- Row 5 -->
+        <div class="grid-7">
+            <div><label class="form-label">Avg. F size (L) (mm)</label>
+                <input class="custom-input" name="Avg. F size (L) (mm)"></div>
+
+            <div><label class="form-label">Avg. F size (R) (mm)</label>
+                <input class="custom-input" name="Avg. F size (R) (mm)"></div>
+
+            <div><label class="form-label">Endometrium (mm)</label>
+                <input class="custom-input" name="Endometrium (mm)"></div>
+
+            <div><label class="form-label">Pregnant(Y/N)</label>
+                <input class="custom-input" name="Pregnant(Y/N)"></div>
+        </div>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button type="submit" class="btn">Predict</button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

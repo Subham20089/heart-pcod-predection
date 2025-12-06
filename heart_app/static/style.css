@@ -1,0 +1,19 @@
+/* static/styles.css */
+.card {
+  background: rgba(255,255,255,0.98);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* toggle styling - when #predict-switch checked, JS animates dot */
+#predict-toggle { display: inline-block; }
+#toggle-dot { transform: translateX(0); }
+
+/* graph modal layering */
+#graph-modal { z-index: 60; }
+
+/* responsive small screens */
+@media (max-width: 768px) {
+  .container { padding: 8px; }
+}

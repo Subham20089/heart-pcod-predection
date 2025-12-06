@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ECG Beat Monitoring System</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-indigo-400 via-purple-500 to-purple-700">
+
+  <div class="container mx-auto py-8">
+
+    <header class="text-center text-white mb-6">
+      <h1 class="text-2xl sm:text-3xl font-extrabold inline-flex items-center gap-3">
+        <img src="/uploads/39a2a458-53a2-4a98-ac45-8a68646a71b0.png" alt="heart" class="w-10 h-10 rounded-full">
+        ECG Beat Monitoring System
+      </h1>
+      <p class="text-xs sm:text-sm opacity-90 mt-1">Real-time cardiac rhythm analysis and prediction</p>
+    </header>
+
+    <div class="flex flex-col lg:flex-row gap-6">
+
+      <!-- LEFT SIDE -->
+      <div class="flex-1 card p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <button id="btn-refresh" class="px-3 py-1 bg-sky-100 rounded text-sm">Refresh</button>
+            <button id="btn-graph-all" class="px-3 py-1 bg-indigo-600 text-white rounded text-sm">Graph / Statistics</button>
+          </div>
+          <div class="text-sm text-gray-600">Showing latest record</div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <!-- 🔥 Vertical Table -->
+          <table class="w-full table-auto">
+            <thead>
+              <tr>
+                <th class="px-3 py-2 text-left bg-gray-100">Feature</th>
+                <th class="px-3 py-2 text-left bg-gray-100">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- JS will populate rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT: Prediction -->
+      <div class="w-full lg:w-96 card p-5 flex flex-col gap-4">
+        <h2 class="text-gray-700 font-semibold">AI Prediction</h2>
+        <p class="text-xs text-gray-500">Click the switch to predict using the latest ECG beat</p>
+
+        <div class="flex items-center gap-3 mt-3">
+          <label class="flex items-center gap-2">
+            <input id="predict-switch" type="checkbox" class="hidden">
+            <div id="predict-toggle" class="w-16 h-8 bg-gray-200 rounded-full relative cursor-pointer">
+              <div id="toggle-dot" class="w-7 h-7 bg-white rounded-full absolute top-0.5 left-0.5 shadow transition-transform"></div>
+            </div>
+            <span id="predict-label" class="text-sm font-medium text-gray-700">Predict</span>
+          </label>
+        </div>
+
+        <div id="prediction-result" class="mt-6 bg-white rounded p-4 text-center">
+          <div class="text-xs text-gray-400">Prediction Result</div>
+          <div id="prediction-text" class="text-2xl font-bold text-gray-800 mt-2">—</div>
+        </div>
+
+        <div class="mt-auto text-xs text-gray-500">
+          Note: Prediction runs only when you toggle the switch ON. Toggle OFF to reset.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Graph Modal -->
+  <div id="graph-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white rounded-xl w-[900px] max-w-full p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-semibold">Features — Combined Statistics</h3>
+        <button id="close-modal" class="text-gray-600">Close ✕</button>
+      </div>
+
+      <div>
+        <canvas id="allFeaturesChart" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('heart_app.static', filename='main.js') }}"></script>
+
+</body>
+</html>
